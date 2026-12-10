@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>とんすけ 下絵</title>
+<style>
+  body { margin: 0; padding: 24px; background: #f4efe6; color: #3b2a22;
+         font-family: "Yu Gothic UI", "Meiryo", sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.note { margin: 0 0 20px; color: #7a6458; font-size: 14px; }
+  .row { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 28px; }
+  .cell { text-align: center; font-size: 13px; color: #7a6458; }
+  canvas { image-rendering: pixelated; display: block; margin: 0 auto 6px; }
+  .big canvas { background: repeating-conic-gradient(#e8e0d4 0 25%, #f4efe6 0 50%) 0 0 / 16px 16px; border-radius: 8px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  #stage { width: 100%; max-width: 760px; height: 200px; position: relative; border-radius: 10px;
+           background: linear-gradient(#7fb6d8, #a9d1e8); overflow: hidden; }
+  #stage .win { position: absolute; left: 260px; top: 70px; width: 240px; height: 150px;
+                background: #fff; border-radius: 6px 6px 0 0; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  #stage .win::before { content: ""; display: block; height: 22px; background: #e9e4dd; border-radius: 6px 6px 0 0; }
+  #stage canvas { position: absolute; margin: 0; }
+</style>
+</head>
+<body>
+<h1>とんすけ 下絵（32×32 ドット）</h1>
+<p class="note">Claude のオレンジのドットキャラの兄弟、というイメージで描いたオリジナルのチビ怪獣です。インテリなので丸メガネ、生意気なのでキバの出たにやり顔にしています。</p>
+
+<h2>くらべる：メガネあり／なし</h2>
+<div class="row big">
+  <div class="cell"><canvas id="cmpA" width="32" height="32"></canvas>メガネあり</div>
+  <div class="cell"><canvas id="cmpB" width="32" height="32"></canvas>メガネなし</div>
+</div>
+<p class="note"><button id="toggle" style="font:inherit;padding:6px 14px;border-radius:6px;border:1px solid #c9b8a8;background:#fff;cursor:pointer">下の絵をメガネなしに切り替える</button></p>
+
+<h2>立ち姿（まばたき）と歩き（4コマ）</h2>
+<div class="row big">
+  <div class="cell"><canvas id="idle" width="32" height="32"></canvas>立ち（アニメ）</div>
+  <div class="cell"><canvas id="w0" width="32" height="32"></canvas>歩き1</div>
+  <div class="cell"><canvas id="w1" width="32" height="32"></canvas>歩き2</div>
+  <div class="cell"><canvas id="w2" width="32" height="32"></canvas>歩き3</div>
+  <div class="cell"><canvas id="w3" width="32" height="32"></canvas>歩き4</div>
+</div>
+
+<h2>大きさ3段階（実際の画面上の大きさ）</h2>
+<div class="row">
+  <div class="cell"><canvas id="s1" width="32" height="32"></canvas>小（64px）</div>
+  <div class="cell"><canvas id="s2" width="32" height="32"></canvas>中（96px）</div>
+  <div class="cell"><canvas id="s3" width="32" height="32"></canvas>大（128px）</div>
+</div>
+
+<h2>動いているところ（ウィンドウの上を散歩）</h2>
+<div id="stage"><div class="win"></div><canvas id="walker" width="32" height="32"></canvas></div>
+
+<script>
+const PAL = {
+  o: "#4a2418", // 輪郭
+  O: "#e07a4f", // からだ
+  d: "#b8573a", // 影
+  l: "#f7c7a3", // おなか
+  h: "#f3e3c3", // ツノ・しっぽの先
+  e: "#1e1412", // 目・口
+  w: "#ffffff", // ハイライト・キバ
+  g: "#3a3552", // メガネ
+  L: "#cfe8f5", // レンズ
+  p: "#f29a8a", // ほっぺ
+};
+const N = 32;
+
+function blank() { return Array.from({ length: N }, () => Array(N).fill(".")); }
+function put(g, x, y, c) { if (x >= 0 && x < N && y >= 0 && y < N) g[y][x] = c; }
+
+function frame({ bob = 0, legL = 0, legR = 0, armL = 0, armR = 0, blink = false, tail = 0, glasses = true } = {}) {
+  const g = blank();
+  const Y = (y) => y + bob;
+
+  // からだ（角の丸い四角）
+  const x0 = 8, x1 = 23, y0 = 8, y1 = 24, r = 5;
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const cx = x < x0 + r ? x0 + r : x > x1 - r ? x1 - r : x;
+    const cy = y < y0 + r ? y0 + r : y > y1 - r ? y1 - r : y;
+    if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r + 1) put(g, x, Y(y), y >= 22 ? "d" : "O");
+  }
+  // おなか
+  for (let y = 18; y <= 24; y++) for (let x = 11; x <= 20; x++) {
+    if (((x - 15.5) / 4.5) ** 2 + ((y - 21.5) / 3.2) ** 2 <= 1 && g[Y(y)][x] !== ".") put(g, x, Y(y), "l");
+  }
+  // ツノ
+  [[9, 5], [9, 6], [10, 6], [10, 7], [11, 7], [22, 5], [22, 6], [21, 6], [21, 7], [20, 7]]
+    .forEach(([x, y]) => put(g, x, Y(y), "h"));
+  // 背中のトゲ（頭の上のちょんちょん）
+  put(g, 15, Y(7), "d"); put(g, 16, Y(7), "d");
+
+  // 腕
+  [[6, 17], [7, 17], [6, 18], [7, 18]].forEach(([x, y]) => put(g, x, Y(y + armL), "O"));
+  [[24, 17], [25, 17], [24, 18], [25, 18]].forEach(([x, y]) => put(g, x, Y(y + armR), "O"));
+
+  // 足（地面は動かさない）
+  for (let x = 10; x <= 13; x++) for (let y = 25; y <= 27 - legL; y++) put(g, x, y, "d");
+  for (let x = 18; x <= 21; x++) for (let y = 25; y <= 27 - legR; y++) put(g, x, y, "d");
+  if (bob < 0) { for (let x = 10; x <= 13; x++) put(g, x, 24, "d"); for (let x = 18; x <= 21; x++) put(g, x, 24, "d"); }
+
+  // しっぽ（左に出る）
+  const t = [[5, 21], [6, 21], [7, 21], [4, 22], [5, 22], [6, 22], [7, 22], [3, 23], [4, 23], [5, 23], [6, 23], [7, 23]];
+  t.forEach(([x, y]) => put(g, x, Y(y), "O"));
+  put(g, 2, Y(22 - tail), "h"); put(g, 3, Y(22 - tail), "h"); put(g, 2, Y(21 - tail), "h");
+
+  // メガネ（丸メガネ2つ＋ブリッジ）
+  const ring = (lx) => {
+    for (let x = lx + 1; x <= lx + 3; x++) { put(g, x, Y(12), "g"); put(g, x, Y(16), "g"); }
+    for (let y = 13; y <= 15; y++) { put(g, lx, Y(y), "g"); put(g, lx + 4, Y(y), "g"); }
+    for (let x = lx + 1; x <= lx + 3; x++) for (let y = 13; y <= 15; y++) put(g, x, Y(y), "L");
+  };
+  if (glasses) {
+    ring(9); ring(17);
+    put(g, 14, Y(13), "g"); put(g, 15, Y(13), "g"); put(g, 16, Y(13), "g");
+    // 目（少し右を見ている）
+    for (const ex of [11, 19]) {
+      if (blink) { put(g, ex, Y(15), "e"); put(g, ex + 1, Y(15), "e"); put(g, ex - 1, Y(15), "e"); }
+      else { put(g, ex, Y(14), "e"); put(g, ex + 1, Y(14), "e"); put(g, ex, Y(15), "e"); put(g, ex + 1, Y(15), "e"); put(g, ex + 1, Y(14), "w"); }
+    }
+  } else {
+    // メガネなし：目を少し大きく（2×3）
+    for (const ex of [11, 19]) {
+      if (blink) { put(g, ex - 1, Y(15), "e"); put(g, ex, Y(15), "e"); put(g, ex + 1, Y(15), "e"); }
+      else {
+        for (let y = 13; y <= 15; y++) { put(g, ex, Y(y), "e"); put(g, ex + 1, Y(y), "e"); }
+        put(g, ex + 1, Y(13), "w");
+      }
+    }
+  }
+  // ほっぺ
+  put(g, 9, Y(18), "p"); put(g, 10, Y(18), "p"); put(g, 21, Y(18), "p"); put(g, 22, Y(18), "p");
+  // にやり口＋キバ
+  put(g, 14, Y(18), "e"); put(g, 15, Y(19), "e"); put(g, 16, Y(19), "e"); put(g, 17, Y(19), "e"); put(g, 18, Y(18), "e");
+  put(g, 17, Y(20), "w");
+
+  // 輪郭を自動でつける
+  const filled = (x, y) => x >= 0 && x < N && y >= 0 && y < N && g[y][x] !== "." && g[y][x] !== "o";
+  const out = g.map((row) => row.slice());
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    if (g[y][x] === "." && (filled(x - 1, y) || filled(x + 1, y) || filled(x, y - 1) || filled(x, y + 1))) out[y][x] = "o";
+  }
+  return out;
+}
+
+function draw(canvas, grid, flip = false) {
+  const c = canvas.getContext("2d");
+  c.clearRect(0, 0, N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const k = grid[y][x];
+    if (k === ".") continue;
+    c.fillStyle = PAL[k];
+    c.fillRect(flip ? N - 1 - x : x, y, 1, 1);
+  }
+}
+function scale(canvas, px) { canvas.style.width = px + "px"; canvas.style.height = px + "px"; }
+
+function makeSet(glasses) {
+  return {
+    idle: frame({ glasses }),
+    blink: frame({ glasses, blink: true }),
+    walk: [
+      frame({ glasses, tail: 0 }),
+      frame({ glasses, bob: -1, legL: 1, armL: -1, armR: 1, tail: 1 }),
+      frame({ glasses, tail: 0 }),
+      frame({ glasses, bob: -1, legR: 1, armL: 1, armR: -1, tail: 1 }),
+    ],
+  };
+}
+const SETS = { on: makeSet(true), off: makeSet(false) };
+let cur = SETS.on;
+let walk = cur.walk;
+
+const idleCv = document.getElementById("idle"); scale(idleCv, 160);
+const cmpA = document.getElementById("cmpA"); scale(cmpA, 192);
+const cmpB = document.getElementById("cmpB"); scale(cmpB, 192);
+
+function redraw() {
+  walk = cur.walk;
+  ["w0", "w1", "w2", "w3"].forEach((id, i) => { const cv = document.getElementById(id); draw(cv, walk[i]); scale(cv, 160); });
+  draw(idleCv, cur.idle);
+  [["s1", 64], ["s2", 96], ["s3", 128]].forEach(([id, px]) => { const cv = document.getElementById(id); draw(cv, cur.idle); scale(cv, px); });
+}
+redraw();
+draw(cmpA, SETS.on.idle); draw(cmpB, SETS.off.idle);
+
+document.getElementById("toggle").addEventListener("click", (e) => {
+  cur = cur === SETS.on ? SETS.off : SETS.on;
+  e.target.textContent = cur === SETS.on ? "下の絵をメガネなしに切り替える" : "下の絵をメガネありに切り替える";
+  redraw();
+});
+
+// まばたき
+let t = 0;
+setInterval(() => {
+  t++;
+  const b = t % 20 === 0;
+  draw(idleCv, b ? cur.blink : cur.idle);
+  draw(cmpA, b ? SETS.on.blink : SETS.on.idle);
+  draw(cmpB, (t + 7) % 20 === 0 ? SETS.off.blink : SETS.off.idle);
+}, 150);
+
+// 散歩
+const walker = document.getElementById("walker"); scale(walker, 96);
+const stage = document.getElementById("stage");
+let x = 260, dir = 1, f = 0;
+setInterval(() => {
+  x += dir * 4; f = (f + 1) % 4;
+  if (x > 500 - 96 + 10) dir = -1;
+  if (x < 260 - 10) dir = 1;
+  walker.style.left = x + "px";
+  walker.style.top = (70 - 96 + 12) + "px";
+  draw(walker, walk[f], dir < 0);
+}, 140);
+</script>
+</body>
+</html>

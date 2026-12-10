@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>とんすけ</title>
+<style>
+    html, body { margin:0; padding:0; background:transparent; overflow:hidden; user-select:none;
+                 font-family:"Yu Gothic UI","Meiryo",sans-serif; }
+    #cv { position:absolute; left:0; top:0; }
+    #bubble { position:absolute; left:50%; transform:translateX(-50%); bottom:80px;
+              width:max-content; max-width:262px; min-width:60px;
+              background:#fffaf3; color:#3b2a22; border:2px solid #4a2418; border-radius:10px;
+              padding:7px 10px; font-size:13px; line-height:1.5; display:none;
+              box-shadow:0 3px 0 rgba(74,36,24,.25); }
+    #bubble::after { content:""; position:absolute; left:50%; bottom:-8px; margin-left:-6px;
+                     border:6px solid transparent; border-top-color:#4a2418; border-bottom:0; }
+    #bubble.down::after { bottom:auto; top:-8px; border-top:0; border-bottom:6px solid #4a2418; border-top-color:transparent; }
+    #text { white-space:pre-wrap; word-break:break-all; max-height:150px; overflow-y:auto; }
+    #text.dots::after { content:"・"; animation:dots 1.2s steps(3) infinite; }
+    @keyframes dots { 0%{content:"・"} 33%{content:"・・"} 66%{content:"・・・"} }
+    #inrow { display:none; margin-top:5px; }
+    #bubble.has-text #inrow { border-top:1px dashed #d8c4b4; padding-top:5px; }
+    #in { width:230px; font:inherit; font-size:13px; border:1px solid #c9a891; border-radius:6px;
+          padding:3px 6px; outline:none; background:#fff; }
+    #in:focus { border-color:#e07a4f; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="bubble">
+    <div id="text"></div>
+    <div id="inrow"><input id="in" type="text" maxlength="500" placeholder="とんすけに話しかける（Escで閉じる）"></div>
+</div>
+<script src="sprite.js"></script>
+<script src="pet.js"></script>
+</body>
+</html>
