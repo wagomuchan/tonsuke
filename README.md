@@ -5,6 +5,8 @@ USBメモリに住んでいる、メガネのチビ怪獣です。
 
 Windows 10 / 11（64bit）専用です。
 
+公式サイト：https://wagomuchan.github.io/tonsuke/
+
 ## とんすけ入りUSBの作り方
 
 用意するもの

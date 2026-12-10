@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>とんすけ 公式サイト｜USBに住んでるチビ怪獣</title>
+<meta name="description" content="USBメモリに住んでいる、メガネのチビ怪獣「とんすけ」。パソコンにさすと画面の上を歩き回ります。">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a class="logo" href="#"><canvas id="logo_cv" width="32" height="32"></canvas>とんすけ</a>
+    <nav>
+        <a href="#about">とんすけって？</a>
+        <a href="#days">まいにち</a>
+        <a href="#talk">おしゃべり</a>
+        <a href="#make">おむかえ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero_text">
+        <p class="kicker">USBに住んでるチビ怪獣</p>
+        <h1>とんすけ</h1>
+        <p class="lead">パソコンにさすと、画面の上に出てきます。<br>歩いて、よじ登って、本を読んで、おにぎりを食べます。<br>ちょっと生意気ですが、根はいいやつです。</p>
+        <div class="btns">
+            <a class="btn main" href="#make">おむかえする</a>
+            <a class="btn" href="https://github.com/wagomuchan/tonsuke">GitHub</a>
+        </div>
+        <p class="small">Windows 10 / 11（64bit）・無料・MITライセンス</p>
+    </div>
+    <div class="hero_pic">
+        <div class="bubble" id="hero_bubble">おや、お呼びですか。</div>
+        <canvas id="hero_cv" width="32" height="32" title="さわってみて"></canvas>
+        <p class="hint">↑ クリックしてみてください</p>
+    </div>
+</section>
+
+<section id="about" class="sec">
+    <h2>とんすけって、こんな子</h2>
+    <div class="profile">
+        <dl>
+            <dt>なまえ</dt><dd>とんすけ</dd>
+            <dt>すみか</dt><dd>USBメモリの中の <code>tonsuke</code> フォルダ</dd>
+            <dt>みため</dt><dd>オレンジ色の32×32ドット。ツノ2本、しっぽ1本</dd>
+            <dt>とくちょう</dt><dd>丸メガネのインテリ。キバの出たにやり顔</dd>
+            <dt>せいかく</dt><dd>生意気で皮肉屋。でも持ち主のことはちゃんと気にかけている</dd>
+            <dt>しゃべりかた</dt><dd>いつも「です・ます」</dd>
+            <dt>すきなもの</dt><dd>本、おにぎり（鮭）、画面の端からのながめ</dd>
+            <dt>にがてなもの</dt><dd>つまみ上げられること</dd>
+        </dl>
+        <blockquote>
+            「……別に、構ってほしいわけではありませんよ。」
+        </blockquote>
+    </div>
+</section>
+
+<section id="days" class="sec alt">
+    <h2>とんすけの、まいにち</h2>
+    <p class="sec_lead">ほうっておくと、勝手にいろいろやっています。</p>
+    <div class="cards" id="cards"></div>
+</section>
+
+<section id="play" class="sec">
+    <h2>さわりかた</h2>
+    <div class="howto">
+        <div><b>ドラッグ</b><span>つまみ上げる。投げることもできます（怒られます）</span></div>
+        <div><b>ダブルクリック</b><span>話しかける</span></div>
+        <div><b>右クリック</b><span>メニュー。待て、大きさ、見ないでモード、タスクトレイに閉じ込める、さよなら など</span></div>
+    </div>
+    <p class="sec_lead">このページのいちばん下にもとんすけがいます。つまんで投げてみてください。</p>
+</section>
+
+<section id="talk" class="sec alt">
+    <h2>おしゃべりもできます</h2>
+    <div class="talk">
+        <div class="chat">
+            <p class="me">ねえ、とんすけ</p>
+            <p class="ton">なんでしょう。私はいま、画面の端のながめを楽しんでいるところです。</p>
+            <p class="me">これ見て</p>
+            <p class="ton">ふむ……コードですね。その変数名、あとで泣きますよ。</p>
+        </div>
+        <div class="talk_text">
+            <p>パソコンに <a href="https://lmstudio.ai/">LM Studio</a> とモデルが入っていると、とんすけが自分で頭脳を起こしておしゃべりしたり、画面を見て感想を言ったりします。</p>
+            <p><b>全部そのパソコンの中で動きます。</b>会話や画面がインターネットに送られることはありません。</p>
+            <p>LM Studio がなくても大丈夫。そのときは、ときどき決まったセリフでひとりごとを言います。</p>
+            <p class="small">※ 左の会話はイメージです。</p>
+        </div>
+    </div>
+</section>
+
+<section id="make" class="sec">
+    <h2>とんすけを、おむかえする</h2>
+    <p class="sec_lead">用意するもの：<a href="https://nodejs.org/">Node.js</a>（LTS版でOK）と、空きが400MBくらいあるUSBメモリ</p>
+    <ol class="steps">
+        <li><span class="num">1</span><div><b>ダウンロード</b><p><a href="https://github.com/wagomuchan/tonsuke/archive/refs/heads/main.zip">ZIPをダウンロード</a>して展開します。</p></div></li>
+        <li><span class="num">2</span><div><b>USBをさす</b><p>とんすけの新しいおうちです。ほかのファイルは消しません。</p></div></li>
+        <li><span class="num">3</span><div><b><code>USBを作る.bat</code> をダブルクリック</b><p>USBメモリのドライブ文字（<code>E</code> など）を入れます。</p></div></li>
+        <li><span class="num">4</span><div><b><code>とんすけを呼ぶ.bat</code> をダブルクリック</b><p>できあがったUSBから呼ぶと、とんすけが出てきます。</p></div></li>
+    </ol>
+    <details class="cmd">
+        <summary>コマンドでやる人はこっち</summary>
+<pre>git clone https://github.com/wagomuchan/tonsuke.git
+cd tonsuke
+npm install
+npm run usb -- E</pre>
+    </details>
+    <p class="sec_lead">もう一度実行すると、とんすけが新しくなります（会話の記録は残ります）。</p>
+</section>
+
+<footer>
+    <div class="ground" id="ground">
+        <canvas id="walker" width="32" height="32"></canvas>
+        <div class="bubble small_b" id="walker_bubble"></div>
+    </div>
+    <p>とんすけ ・ <a href="https://github.com/wagomuchan/tonsuke">GitHub</a> ・ MIT License</p>
+</footer>
+
+<script src="sprite.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

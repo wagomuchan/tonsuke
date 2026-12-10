@@ -1,0 +1,168 @@
+:root{
+    --bg:#f4efe6;
+    --bg2:#ebe2d3;
+    --ink:#3b2a22;
+    --sub:#7a6458;
+    --line:#4a2418;
+    --orange:#e07a4f;
+    --orange_d:#b8573a;
+    --card:#fffaf3;
+}
+
+*{ box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+}
+a{ color:var(--orange_d); }
+code{ background:var(--bg2); padding:1px 6px; font-size:.92em; }
+canvas{ image-rendering:pixelated; }
+
+.top{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 24px;
+    background:rgba(244,239,230,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--bg2);
+}
+.logo{ display:flex; align-items:center; gap:8px; font-weight:bold; font-size:20px; color:var(--ink); text-decoration:none; }
+.logo canvas{ width:32px; height:32px; }
+.top nav{ display:flex; gap:18px; }
+.top nav a{ color:var(--ink); text-decoration:none; font-size:14px; }
+.top nav a:hover{ color:var(--orange_d); }
+
+.hero{
+    max-width:1000px; margin:0 auto;
+    display:flex; align-items:center; gap:40px;
+    padding:70px 24px 60px;
+}
+.hero_text{ flex:1; min-width:0; }
+.kicker{ margin:0; color:var(--orange_d); font-weight:bold; letter-spacing:.1em; }
+.hero h1{ font-size:72px; margin:0 0 10px; line-height:1.1; letter-spacing:.05em; }
+.lead{ font-size:18px; margin:0 0 24px; }
+.small{ color:var(--sub); font-size:13px; }
+
+.btns{ display:flex; gap:12px; flex-wrap:wrap; }
+.btn{
+    display:inline-block; padding:10px 24px;
+    border:2px solid var(--line);
+    background:var(--card); color:var(--ink);
+    text-decoration:none; font-weight:bold;
+    box-shadow:4px 4px 0 var(--line);
+    transition:transform .08s, box-shadow .08s;
+}
+.btn:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--line); }
+.btn.main{ background:var(--orange); color:#fff; }
+
+.hero_pic{ position:relative; width:320px; text-align:center; }
+#hero_cv{ display:block; margin:12px auto 0; width:256px; height:256px; cursor:pointer; }
+.hint{ margin:0; color:var(--sub); font-size:13px; }
+
+.bubble{
+    position:relative;
+    display:inline-block;
+    background:var(--card); color:var(--ink);
+    border:2px solid var(--line);
+    padding:8px 14px; font-size:15px; line-height:1.6;
+    box-shadow:4px 4px 0 var(--line);
+    max-width:300px;
+}
+.bubble::after{
+    content:""; position:absolute; left:50%; bottom:-10px; margin-left:-8px;
+    border:8px solid transparent; border-top-color:var(--line); border-bottom:0;
+}
+#hero_bubble{ min-height:44px; }
+
+.sec{ padding:70px 24px; }
+.sec > *{ max-width:1000px; margin-left:auto; margin-right:auto; }
+.sec.alt{ background:var(--bg2); }
+.sec h2{ font-size:30px; margin-top:0; margin-bottom:12px; }
+.sec h2::before{ content:"■ "; color:var(--orange); }
+.sec_lead{ color:var(--sub); }
+
+.profile{ display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
+.profile dl{
+    flex:1; min-width:280px;
+    display:grid; grid-template-columns:7em 1fr; gap:8px 16px;
+    background:var(--card); border:2px solid var(--line);
+    padding:20px 24px; margin:0;
+}
+.profile dt{ font-weight:bold; color:var(--orange_d); }
+.profile dd{ margin:0; }
+.profile blockquote{ flex:0 1 300px; font-size:22px; font-weight:bold; margin:0; line-height:1.6; }
+
+.cards{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:18px;
+    margin-top:24px;
+}
+.card{
+    background:var(--card); border:2px solid var(--line);
+    padding:14px; text-align:center;
+}
+.card canvas{
+    width:128px; height:128px; display:block; margin:0 auto 6px;
+    background:repeating-conic-gradient(#efe6d8 0 25%,#f9f3ea 0 50%) 0 0/16px 16px;
+   
+}
+.card b{ display:block; font-size:17px; }
+.card p{ margin:4px 0 0; font-size:13px; color:var(--sub); line-height:1.6; }
+
+.howto{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin:20px auto; }
+.howto div{ background:var(--card); border:2px solid var(--line); padding:16px 20px; }
+.howto b{ display:block; font-size:18px; color:var(--orange_d); }
+
+.talk{ display:flex; gap:40px; flex-wrap:wrap; align-items:flex-start; }
+.chat{ flex:1; min-width:280px; display:flex; flex-direction:column; gap:10px; }
+.chat p{ margin:0; padding:8px 14px; max-width:85%; border:2px solid var(--line); }
+.chat .me{ align-self:flex-end; background:#fff; }
+.chat .ton{ align-self:flex-start; background:var(--card); }
+.chat .ton::before{ content:"とんすけ："; color:var(--orange_d); font-weight:bold; font-size:13px; display:block; }
+.talk_text{ flex:1; min-width:280px; }
+.talk_text p{ margin-top:0; }
+
+.steps{ list-style:none; padding:0; display:flex; flex-direction:column; gap:14px; margin-top:24px; margin-bottom:24px; }
+.steps li{ display:flex; gap:16px; align-items:flex-start; background:var(--card); border:2px solid var(--line); padding:14px 20px; }
+.steps .num{
+    flex:none; width:40px; height:40px;
+    background:var(--orange); color:#fff; font-weight:bold; font-size:20px;
+    display:flex; align-items:center; justify-content:center;
+}
+.steps p{ margin:2px 0 0; }
+.cmd summary{ cursor:pointer; font-weight:bold; }
+.cmd pre{ background:#2b211c; color:#f7e6d6; padding:16px 20px; overflow-x:auto; }
+
+footer{ text-align:center; color:var(--sub); font-size:13px; padding-bottom:20px; }
+.ground{
+    position:relative; height:170px; overflow:hidden;
+    border-bottom:4px solid var(--line);
+    background:linear-gradient(transparent 70%, var(--bg2));
+}
+#walker{ position:absolute; width:96px; height:96px; cursor:grab; touch-action:none; }
+#walker.grab{ cursor:grabbing; }
+.small_b{ position:absolute; font-size:13px; padding:5px 10px; display:none; white-space:nowrap; max-width:none; }
+
+@media (max-width:760px){
+    .top nav{ display:none; }
+    .hero{ flex-direction:column-reverse; padding-top:30px; text-align:center; }
+    .hero h1{ font-size:56px; }
+    .btns{ justify-content:center; }
+    .hero_pic{ width:100%; }
+    #hero_cv{ width:192px; height:192px; }
+    .profile dl{ grid-template-columns:6em 1fr; }
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+}
+
+/*角丸やめた かくかく*/
+.card, .howto div, .steps li, .profile dl{ box-shadow:4px 4px 0 var(--line); }
+.chat p{ box-shadow:3px 3px 0 var(--line); }
+.cmd pre{ border:2px solid var(--line); }
