@@ -51,3 +51,7 @@ LM Studio がないパソコンでも、とんすけはちゃんと動きます�
 npm install
 npm start
 ```
+
+## ライセンス
+
+MIT
