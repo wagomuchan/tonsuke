@@ -82,6 +82,13 @@ async function main()
         console.log(drive+" が見つかりません。USBメモリはささってますか？");
         process.exit(1);
     }
+    //このフォルダがもうそのUSBの中 2匹目ができちゃう
+    let here=path.parse(path.resolve(ROOT)).root.toUpperCase();
+    if(here==drive){
+        console.log(drive+" にはもう、このとんすけ（"+path.resolve(ROOT)+"）が住んでいます。");
+        console.log("このフォルダの「"+LAUNCHER+"」で呼べば、いちばん新しいとんすけが出てきます。");
+        process.exit(1);
+    }
 
     let need=dir_size(electron_dir)+30*1024*1024;
     try{
